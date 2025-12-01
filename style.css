@@ -1,0 +1,251 @@
+/* RaceBox Web - Improved UI (Dark Neon Edition) */
+:root{
+  --bg:#08090d;
+  --card:#111823;
+  --accent:#ff3b30;
+  --accent2:#ff6b55;
+  --muted:#9aa4b2;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+  font-family:Inter,system-ui,Arial;
+  background:linear-gradient(180deg,#030407 0%, #0a1324 100%);
+  color:#e6eef6;
+}
+
+.app{
+  max-width:900px;
+  margin:18px auto;
+  padding:16px;
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  box-shadow:0 8px 35px rgba(0,0,0,0.6);
+}
+
+/* =================== TOP BAR =================== */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 14px;
+  border-radius:10px;
+  background:var(--card);
+  margin-bottom:14px;
+}
+
+.brand{
+  font-weight:700;
+  color:var(--accent);
+  font-size:1.2rem;
+  letter-spacing:0.5px;
+}
+
+.modes select{
+  padding:8px 12px;
+  border-radius:8px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#d2d9e6;
+  cursor:pointer;
+}
+
+/* =================== DISPLAY =================== */
+
+.display{
+  display:flex;
+  gap:14px;
+  padding:12px;
+}
+
+.left-panel{
+  flex:1;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+  padding:16px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.big-speed{
+  font-size:66px;
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 0 10px rgba(255,255,255,0.15);
+}
+
+.unit{
+  color:var(--muted);
+  margin-top:6px;
+  font-size:14px;
+}
+
+.small-row{
+  display:flex;
+  gap:20px;
+  margin-top:16px;
+  width:100%;
+  justify-content:space-around;
+}
+
+.small-row div{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* RIGHT PANEL */
+
+.right-panel{
+  width:340px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.meters{
+  display:flex;
+  gap:10px;
+}
+
+.meter{
+  flex:1;
+  background:var(--card);
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 0 10px rgba(0,0,0,0.3) inset;
+}
+
+.meter small{
+  color:var(--muted);
+  letter-spacing:0.3px;
+}
+
+.meter div{
+  margin-top:6px;
+  font-weight:700;
+  font-size:16px;
+  color:#fff;
+}
+
+/* =================== BUTTONS =================== */
+
+.controls{
+  display:flex;
+  gap:10px;
+  padding:12px;
+  margin-top:4px;
+}
+
+.btn{
+  padding:11px 14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.05);
+  background:rgba(255,255,255,0.03);
+  color:#dfe8f5;
+  cursor:pointer;
+  flex:1;
+  font-weight:500;
+  transition:0.15s;
+}
+
+.btn:hover{
+  background:rgba(255,255,255,0.06);
+}
+
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#fff;
+  border:none;
+  font-weight:700;
+}
+
+.btn.primary:hover{
+  filter:brightness(1.15);
+}
+
+/* =================== STATUS BAR =================== */
+
+.statusbar{
+  padding:10px 14px;
+  margin:10px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.04);
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* =================== HISTORY =================== */
+
+.history{
+  margin-top:16px;
+}
+
+.history table{
+  width:100%;
+  border-collapse:collapse;
+  color:#d3e7ff;
+  font-size:14px;
+}
+
+.history th{
+  padding:10px 6px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  color:#89a4c9;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.history td{
+  padding:8px 6px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+
+/* =================== FOOTER =================== */
+
+.footer{
+  padding:10px;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  opacity:0.7;
+  margin-top:8px;
+}
+
+/* =================== RESPONSIVE =================== */
+
+@media(max-width:780px){
+  .display{
+    flex-direction:column;
+  }
+  .right-panel{
+    width:100%;
+  }
+  .big-speed{
+    font-size:54px;
+  }
+}
+
+@media(max-width:480px){
+  .big-speed{
+    font-size:44px;
+  }
+  .controls{
+    flex-direction:column;
+  }
+  .btn{
+    width:100%;
+  }
+}
